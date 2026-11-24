@@ -3,9 +3,6 @@ export EDITOR="nvim"
 export VISUAL="nvim"
 export SUDO_EDITOR="$EDITOR"
 
-# Ollama
-export OLLAMA_HOST=0.0.0.0:8090
-
 # Prompt styling (PS1)
 RESET=$'\e[0m'
 FG_BLACK=$'\e[30m'

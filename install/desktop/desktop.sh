@@ -1,7 +1,7 @@
 #!/bin/bash
 sudo pacman -S --noconfirm --needed \
   keepassxc syncthing nodejs npm \
-  unzip python-json5 \
+  unzip python-json5 age \
   baobab android-file-transfer gnome-disk-utility nautilus \
   nnn qbittorrent inkscape fuzzel qimgv-git \
   obsidian libreoffice-still okular kdenlive

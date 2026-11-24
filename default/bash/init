@@ -31,3 +31,9 @@ export TEXMFHOME=/var/empty
 export TEXMFVAR=/var/empty
 export TEXMFCONFIG=/var/empty
 
+# set var with terminal version for fastfetch
+export FOOT_VER="$(foot --version | awk '{print $3}')"
+
+# miscellaneous programs
+export PATH="$PATH:/home/fdo/.lmstudio/bin"
+export PATH=/home/fdo/.opencode/bin:$PATH

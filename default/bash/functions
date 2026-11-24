@@ -1,6 +1,6 @@
 # cd wrap to have directory history (cd ←→  dc)
 # (zoxide sucks balls because it guesses what's best for you instead of being straightforward like fuzzy search)
-cd() {
+function cd() {
     local target
     if [ $# -eq 0 ]; then
         target="$HOME"
@@ -10,12 +10,22 @@ cd() {
     builtin pushd "$target" >/dev/null || return
 }
 
-dc() {
+function dc() {
     local dir
     dir=$(dirs -p -l | awk '!seen[$0]++' | fzf --reverse --height 40%) || return
     builtin cd -- "$dir" || return
 }
 
+# agents linked to external bots
+function omp() (
+    source <(age -d ~/.openrouter.env.age) || exit 1
+    command omp "$@"
+)
+
+function opencode() (
+    source <(age -d ~/.openrouter.env.age) || exit 1
+    command opencode "$@"
+)
 
 # edit pixi env config to not alter ps1
 function pixi_trim_ps1(){
