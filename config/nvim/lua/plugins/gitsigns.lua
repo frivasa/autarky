@@ -17,6 +17,23 @@ return {
 				topdelete = { text = "‾" },
 				changedelete = { text = "~" },
 			},
+			blame_formatter = function(name, info, context)
+				local core = require("colorscheme.colors")
+				local colors = core.get_colors()
+				vim.api.nvim_set_hl(0, context.hash_hl_group, {
+					fg = colors.color5,
+				})
+
+				return {
+					{ info.abbrev_sha, context.hash_hl_group },
+					{ "  " .. info.author, "Comment" },
+					{
+						"  " .. os.date("%Y-%m-%d", info.author_time),
+						"Comment",
+					},
+					{ "  " .. info.summary, "Normal" },
+				}
+			end,
 		},
 	},
 	{
@@ -35,8 +52,8 @@ return {
 					view = {
 						["<leader>e"] = false,
 						["<leader>b"] = false,
-						{ "n", "<leader>ge", actions.focus_files },
-						{ "n", "<leader>gb", actions.toggle_files },
+						{ "n", "<leader>ge", actions.focus_files, { desc = "focus files" } },
+						{ "n", "<leader>gb", actions.toggle_files, { desc = "toggle filetree" } },
 						{ "n", "q", actions.close },
 					},
 					file_panel = {
@@ -47,7 +64,6 @@ return {
 						{ "n", "q", "<CMD>DiffviewClose<CR>", { desc = "Close Diffview" } },
 					},
 				},
-				enhanced_diff_hl = true,
 				view = {
 					default = {
 						layout = "diff2_horizontal",

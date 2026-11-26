@@ -4,7 +4,11 @@ return { -- Standalone plugins other than snacks or mini
 		event = "VeryLazy",
 		opts = {
 			preset = "modern",
-			icons = { colors = true, group = "", separator = "", rules = false },
+			icons = { colors = true, group = "", separator = "", rules = {} },
+			keys = {
+				scroll_down = "<c-d>",
+				scroll_up = "<c-u>",
+			},
 		},
 		keys = {
 			{
@@ -38,13 +42,6 @@ return { -- Standalone plugins other than snacks or mini
 			enable_hsl = true,
 		},
 	},
-	-- plugin deprecated due to vim.tbl_flatten being deprecated
-	-- { -- color highlighter
-	-- 	"norcalli/nvim-colorizer.lua",
-	-- 	config = function()
-	-- 		require("colorizer").setup()
-	-- 	end,
-	-- },
 	{ -- see your undo/redos like a git (diff and history).
 		"mbbill/undotree",
 		lazy = false,

@@ -67,7 +67,7 @@ return {
 			dashboard.button("m", "󰟾  Mason Package Manager", ":Mason<CR>"),
 			dashboard.button("q", "󰩈  Quit Neovim", ":qa<CR>"),
 		}
-		dashboard.config.opts.noautocmd = true
+		-- dashboard.config.opts.noautocmd = true
 		local function footer()
 			-- Footer
 			-- local datetime = os.date(" %Y-%m-%d  %H:%M:%S")

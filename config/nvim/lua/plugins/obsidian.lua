@@ -6,6 +6,10 @@ if vim.fn.isdirectory(vault_path) == 1 then
 		name = "al-amin",
 		path = vault_path,
 	})
+	table.insert(workspaces, {
+		name = "testing",
+		path = "~/12.vaults/testing",
+	})
 end
 
 return {

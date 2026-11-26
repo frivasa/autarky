@@ -131,8 +131,12 @@ M.highlights = function(colors)
 		NotifyWARNBorder22 = { fg = colors.color4 },
 		NotifyWARNBody22 = { fg = colors.color4, bg = colors.background },
 		NotifyWARNIcon22 = { fg = colors.color4 },
-		-- treesitter
 
+		healthError = { fg = colors.color11 },
+		healthSuccess = { fg = colors.color4 },
+		healthWarning = { fg = colors.color5 },
+
+		-- treesitter
 		-- These groups are for the neovim tree-sitter highlights.
 		-- As of writing, tree-sitter support is a WIP, group names may color5.
 		-- By default, most of these groups link to an appropriate Vim group,
@@ -263,6 +267,7 @@ M.highlights = function(colors)
 		GitSignsAdd = { fg = colors.color4 }, -- diff mode: Added line |diff.txt|
 		GitSignsChange = { fg = colors.color5 }, -- diff mode: Changed line |diff.txt|
 		GitSignsDelete = { fg = colors.color11 }, -- diff mode: Deleted line |diff.txt|
+		GitSignsCurrentLineBlame = { fg = colors.color7 },
 
 		-- Telescope
 		TelescopeBorder = { fg = colors.color1, bg = colors.background },
@@ -271,30 +276,6 @@ M.highlights = function(colors)
 
 		-- Indent Blank Line
 		IndentBlanklineChar = { fg = colors.color1, bg = colors.background },
-
-		-- NvimTree
-		-- NvimTreeNormal = { fg = colors.foreground, bg = colors.background },
-		-- NvimTreeNormalNC = { fg = colors.foreground, bg = colors.background },
-		-- NvimTreeRootFolder = { fg = colors.color1 },
-		-- NvimTreeGitDirty = { fg = colors.color5 },
-		-- NvimTreeGitNew = { fg = colors.color4 },
-		-- NvimTreeGitDeleted = { fg = colors.color11 },
-		-- NvimTreeSpecialFile = { fg = colors.color6 },
-		-- NvimTreeIndentMarker = { fg = colors.foreground },
-		-- NvimTreeImageFile = { fg = colors.foreground },
-		-- NvimTreeSymlink = { fg = colors.color7 },
-		-- NvimTreeFolderIcon = { fg = colors.color2, bg = colors.background },
-		-- NvimTreeStatusLineNC = { bg = colors.background, fg = colors.background },
-		-- ReferencesCount = { fg = colors.color6 },
-		-- DefinitionCount = { fg = colors.color6 },
-		-- DefinitionIcon = { fg = colors.color7 },
-		-- ReferencesIcon = { fg = colors.color7 },
-		-- TargetWord = { fg = colors.color7 },
-
-		-- NeoVim
-		healthError = { fg = colors.color11 },
-		healthSuccess = { fg = colors.color4 },
-		healthWarning = { fg = colors.color5 },
 
 		-- Noice
 		NoiceCmdlineIcon = { fg = colors.color11 },
@@ -316,6 +297,31 @@ M.highlights = function(colors)
 		MiniIconsPurple = { fg = colors.color5 },
 		MiniIconsRed = { fg = colors.color11 },
 		MiniIconsYellow = { fg = colors.color10 },
+
+		-- blink.cmp
+		BlinkCmpKind = { link = "Comment" },
+		BlinkCmpSource = { link = "Debug" },
+		BlinkCmpGhostText = { link = "DiffDelete" },
+		BlinkCmpKindText = { link = "DiffAdd" },
+		BlinkCmpKindFunction = { link = "DiffChange" },
+		-- undotree.nvim
+		[".undotree_HighlightSyntaxAdd"] = { link = "Normal" },
+		[".undotree_HighlightSyntaxChange"] = { link = "Normal" },
+		[".undotree_HighlightSyntaxDel"] = { link = "Normal" },
+		[".undotree_HighlightChangedWithSign"] = { link = "Normal" },
+		[".undotree_HighlightChangedText"] = { link = "Normal" },
+		-- flash.nvim
+		FlashBackdrop = { link = "Comment" },
+		FlashMatch = { link = "Comment" },
+		FlashCurrent = { link = "Comment" },
+		FlashLabel = { link = "DiffChange" },
+		FlashPrompt = { link = "CurSearch" },
+		FlashPromptIcon = { link = "CurSearch" },
+		-- Obsidian
+		ObsidianRefText = { link = "Todo" },
+		ObsidianTodo = { link = "Todo" },
+		ObsidianDone = { link = "Normal" },
+		ObsidianBullet = { link = "NonText" },
 	}
 end
 

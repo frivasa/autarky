@@ -8,6 +8,13 @@ local function set_terminal_keymaps()
 	vim.keymap.set("t", "<C-l>", [[<Cmd>wincmd l<CR>]], opts)
 end
 
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "alpha",
+	callback = function()
+		vim.b.miniindentscope_disable = true
+	end,
+})
+
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
 	pattern = { "*" },
 	command = "checktime",
