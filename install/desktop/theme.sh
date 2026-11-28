@@ -12,7 +12,7 @@ mkdir -p ~/.config/autarky/current
 mkdir -p ~/.config/noctalia/palettes
 ln -snf ~/.local/share/autarky/themes/diogenes ~/.config/autarky/current/theme
 ln -snf ~/.local/share/autarky/themes/diogenes/backgrounds/01-center-diogenes_JeanLeonGerome.jpg ~/.config/autarky/current/background
-ln -snf ~/.local/share/autarky/themes/diogenes/noctalia.json ~/.config/noctalia/palettes/Diogenes.json
+ln -snf ~/.local/share/autarky/themes/diogenes/noctalia.json ~/.config/noctalia/palettes/diogenes.json
 
 # Set specific app links for current theme
 mkdir -p ~/.config/mpv

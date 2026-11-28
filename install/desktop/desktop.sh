@@ -3,7 +3,7 @@ sudo pacman -S --noconfirm --needed \
   keepassxc syncthing nodejs npm \
   unzip python-json5 age \
   baobab android-file-transfer gnome-disk-utility nautilus \
-  nnn qbittorrent inkscape \
+  nnn qbittorrent inkscape noctalia \
   obsidian libreoffice-still okular kdenlive
 
 yay -S --noconfirm --needed \
