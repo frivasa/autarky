@@ -234,8 +234,7 @@ widget_order = [
     "lockscreen-widget-0000000000000009",
     "lockscreen-login-box@eDP-1",
     "lockscreen-widget-000000000000000a",
-    "lockscreen-widget-000000000000000b",
-    "lockscreen-widget-000000000000000c"
+    "lockscreen-widget-000000000000000b"
 ]
 
     [lockscreen_widgets.grid]
@@ -367,10 +366,10 @@ widget_order = [
         format = "{:%Y-%m-%-d %A %H:%M}"
 
     [lockscreen_widgets.widget.lockscreen-widget-000000000000000b]
-    box_height = 0.0
-    box_width = 0.0
-    cx = 898.4000244140625
-    cy = 228.0
+    box_height = 155.0
+    box_width = 400.0
+    cx = 966.0
+    cy = 450.0
     enabled = true
     output = "eDP-1"
     placement_height = 1080.0
@@ -386,23 +385,6 @@ widget_order = [
         color = "primary"
         hide_when_no_media = true
         layout = "horizontal"
-
-    [lockscreen_widgets.widget.lockscreen-widget-000000000000000c]
-    box_height = 0.0
-    box_width = 0.0
-    cx = 960.0
-    cy = 484.0
-    enabled = true
-    output = "eDP-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "media_player"
-
-        [lockscreen_widgets.widget.lockscreen-widget-000000000000000c.settings]
-        album_art_background = false
-        audio_visualizer = false
-        hide_when_no_media = true
 
 [nightlight]
 enabled = false
