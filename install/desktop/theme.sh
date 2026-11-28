@@ -9,7 +9,7 @@ gsettings set org.gnome.desktop.privacy remember-recent-files false
 
 # Set initial theme
 mkdir -p ~/.config/autarky/current
-mkdir -p ~/.conifg/noctalia/palettes
+mkdir -p ~/.config/noctalia/palettes
 ln -snf ~/.local/share/autarky/themes/diogenes ~/.config/autarky/current/theme
 ln -snf ~/.local/share/autarky/themes/diogenes/backgrounds/01-center-diogenes_JeanLeonGerome.jpg ~/.config/autarky/current/background
 ln -snf ~/.local/share/autarky/themes/diogenes/noctalia.json ~/.config/noctalia/palettes/Diogenes.json
@@ -24,5 +24,6 @@ mkdir -p ~/.config/btop/themes
 ln -snf ~/.config/autarky/current/theme/btop.theme ~/.config/btop/themes/current.theme
 
 # link a keyboard icon for fcitx5
+mkdir -p ~/.local/share/icons/yet-another-monochrome-icon-set/devices/scalable/
 ln -s /usr/share/icons/yet-another-monochrome-icon-set/preferences/scalable/preferences-desktop-keyboard.svg ~/.local/share/icons/yet-another-monochrome-icon-set/devices/scalable/input-keyboard-symbolic.svg
 

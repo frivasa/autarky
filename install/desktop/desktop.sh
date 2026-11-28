@@ -3,7 +3,7 @@ sudo pacman -S --noconfirm --needed \
   keepassxc syncthing nodejs npm \
   unzip python-json5 age \
   baobab android-file-transfer gnome-disk-utility nautilus \
-  nnn qbittorrent inkscape fuzzel qimgv-git \
+  nnn qbittorrent inkscape \
   obsidian libreoffice-still okular kdenlive
 
 yay -S --noconfirm --needed \
@@ -12,7 +12,7 @@ yay -S --noconfirm --needed \
   ffmpegthumbnailer slurp \
   satty mpv python-pywal \
   wf-recorder chromium video-downloader \
-  zen-browser-bin
+  zen-browser-bin qimgv-git
 
 # enable mpv-nnn playlist interaction (; p)
 mkdir -p ~/.local/bin
