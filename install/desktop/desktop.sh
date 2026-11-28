@@ -12,7 +12,7 @@ yay -S --noconfirm --needed \
   ffmpegthumbnailer slurp \
   satty mpv python-pywal \
   wf-recorder chromium video-downloader \
-  zen-browser-bin qimgv-git
+  zen-browser-bin qimgv
 
 # enable mpv-nnn playlist interaction (; p)
 mkdir -p ~/.local/bin
