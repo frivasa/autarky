@@ -1,7 +1,7 @@
 #!/bin/bash
 
 yay -S --noconfirm --needed \
-  gnome-keyring vesktop-bin obs-studio pinta
+  gnome-keyring vesktop-bin obs-studio
 
 # Copy over Autarky application references (.desktop files)
 source ~/.local/share/autarky/bin/autarky-refresh-applications || true

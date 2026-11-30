@@ -12,8 +12,8 @@ hl.bind(M .. "right", hl.dsp.window.swap({ direction = "right" }), { description
 hl.bind(M .. "up", hl.dsp.window.swap({ direction = "up" }), { description = "swap up" })
 hl.bind(M .. "down", hl.dsp.window.swap({ direction = "down" }), { description = "swap down" })
 
-hl.bind("ALT + TAB", hl.dsp.window.cycle_next(), { description = "cycle window" })
-hl.bind("ALT + TAB", hl.dsp.window.bring_to_top(), { description = "cycle window" })
+hl.bind("ALT + TAB", hl.dsp.layout("focus r"), { description = "cycle window right" })
+hl.bind("SHIFT + ALT + TAB", hl.dsp.layout("focus l"), { description = "cycle window left" })
 
 hl.bind(M .. "W", hl.dsp.window.close(), { description = "close window" })
 hl.bind(M .. "R", hl.dsp.layout("consume_or_expel prev"), { description = "eat/puke neighbors" }) -- dwindle only
