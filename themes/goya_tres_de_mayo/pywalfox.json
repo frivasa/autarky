@@ -1,0 +1,28 @@
+{
+    "wallpaper": "",
+    "alpha": "100",
+
+    "special": {
+        "background": "#c7c4c2",
+        "foreground": "#21160b",
+        "cursor":     "#c7c4c2"
+    },
+    "colors": {
+        "color0":  "#21160b",
+        "color1":  "#aa6f3a",
+        "color2":  "#aa7b4b",
+        "color3":  "#ab855a",
+        "color4":  "#ab8e68",
+        "color5":  "#aa9879",
+        "color6":  "#a9aa99",
+        "color7":  "#c7c4c2",
+        "color8":  "#585048",
+        "color9":  "#aa6f3a",
+        "color10": "#aa7b4b",
+        "color11": "#ab855a",
+        "color12": "#ab8e68",
+        "color13": "#aa9879",
+        "color14": "#a9aa99",
+        "color15": "#c7c4c2"
+    }
+}

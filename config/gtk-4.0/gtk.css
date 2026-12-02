@@ -1,3 +1,5 @@
+@import url("../autarky/current/theme/gtk-4.0.css");
+
 * {
     font-family: "D2KodingLigature Nerd Font Mono";
 }
@@ -14,3 +16,60 @@
     font-size: 13pt;
 }
 
+popover contents {
+    background-color: @popover_bg_color;
+}
+
+popover modelbutton {
+    color: @popover_fg_color;
+}
+
+popover modelbutton:hover {
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+}
+
+popover modelbutton:disabled {
+    color: alpha(@popover_fg_color, 0.8);
+}
+
+headerbar:backdrop {
+    background-color: @headerbar_bg_color;
+    background-image: none;
+    filter: none;
+    opacity: 1;
+    transition: none;
+}
+
+/* Open With application chooser */
+appchooser,
+.appchooser {
+    background-color: @window_bg_color;
+    color: @window_fg_color;
+}
+
+/* Application list */
+appchooser .view,
+appchooser list,
+appchooser row {
+    background-color: @view_bg_color;
+    color: @view_fg_color;
+}
+
+/* Hover */
+appchooser row:hover {
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+}
+
+/* Selected application */
+appchooser row:selected {
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+}
+
+/* Search entry */
+appchooser entry {
+    background-color: @view_bg_color;
+    color: @view_fg_color;
+}

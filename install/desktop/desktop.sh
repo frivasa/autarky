@@ -3,7 +3,7 @@ sudo pacman -S --noconfirm --needed \
   keepassxc syncthing nodejs npm \
   unzip python-json5 age \
   baobab android-file-transfer gnome-disk-utility nautilus \
-  nnn qbittorrent inkscape noctalia \
+  nnn qbittorrent inkscape noctalia librewolf \
   obsidian libreoffice-still okular kdenlive
 
 yay -S --noconfirm --needed \
@@ -11,8 +11,7 @@ yay -S --noconfirm --needed \
   wiremix wireplumber wl-clip-persist \
   ffmpegthumbnailer slurp \
   satty mpv python-pywal \
-  wf-recorder chromium video-downloader \
-  zen-browser-bin qimgv
+  wf-recorder chromium video-downloader qimgv
 
 # enable mpv-nnn playlist interaction (; p)
 mkdir -p ~/.local/bin

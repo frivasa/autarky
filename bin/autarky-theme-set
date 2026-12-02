@@ -34,9 +34,11 @@ fi
 
 # re-link noctalia palette (create if not present)
 ln -snf "$HOME/.local/share/autarky/themes/$THEME_NAME/noctalia.json" "$HOME/.config/noctalia/palettes/$THEME_NAME.json"
+ln -snf "$HOME/.local/share/autarky/themes/$THEME_NAME/pywalfox.json" "$HOME/.cache/wal/colors.json"
 # Restart components to apply new theme
 pkill -SIGUSR2 btop
 tmux source ~/.tmux.conf
+nautilus -q
 hyprctl reload
 # this kills the shell where this is ran. So keep it at last just in case
 hyprctl eval 'hl.exec_cmd("pkill foot; uwsm app -- foot --server")'

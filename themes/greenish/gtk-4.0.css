@@ -1,0 +1,37 @@
+@define-color accent_color #077B84;
+@define-color accent_bg_color #C48D7A;
+
+@define-color window_bg_color #101013;
+@define-color window_fg_color #9a8b87;
+
+@define-color view_bg_color #101013;
+@define-color view_fg_color #9a8b87;
+
+@define-color headerbar_bg_color #101013;
+@define-color headerbar_fg_color #9a8b87;
+
+@define-color sidebar_bg_color#101013;
+@define-color sidebar_fg_color #9a8b87;
+
+@define-color card_bg_color #101013;
+@define-color card_fg_color #9a8b87;
+
+@define-color popover_bg_color #101013;
+@define-color popover_fg_color #9a8b87;
+
+@define-color accent_bg_color #101013;
+@define-color accent_fg_color #0DA5A5;
+
+/* unfocused "colors" */
+@define-color sidebar_backdrop_color #101013;
+@define-color headerbar_backdrop_color #101013;
+
+
+/* change icon colors by twisting hue */
+.nautilus-image:not(.file-thumbnail) {
+    filter: brightness(0) saturate(100%) invert(69%) sepia(48%) saturate(672%) hue-rotate(131deg) brightness(54%) contrast(596%);
+}
+
+.nautilus-image.file-thumbnail {
+    filter: none;
+}
