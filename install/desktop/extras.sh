@@ -22,11 +22,6 @@ xdg-mime default qimgv.desktop image/avif
 # Open PDFs with okular
 xdg-mime default okularApplication_pdf.desktop application/pdf
 
-# Browser
-xdg-settings set default-web-browser zen.desktop
-xdg-mime default zen.desktop x-scheme-handler/http
-xdg-mime default zen.desktop x-scheme-handler/https
-
 # Open video files with mpv
 xdg-mime default mpv.desktop video/mp4
 xdg-mime default mpv.desktop video/x-msvideo

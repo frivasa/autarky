@@ -2,7 +2,7 @@
 
 # Manually install yay from AUR if not already available
 if ! command -v yay &>/dev/null; then
-    sudo pacman -S --needed --noconfirm base-devel git
+    sudo pacman -S --needed --noconfirm base-devel git multilib-devel
     cd /tmp
     rm -rf yay-bin
     git clone https://aur.archlinux.org/yay-bin.git

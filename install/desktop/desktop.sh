@@ -10,8 +10,8 @@ yay -S --noconfirm --needed \
   brightnessctl playerctl pamixer \
   wiremix wireplumber wl-clip-persist \
   ffmpegthumbnailer slurp \
-  satty mpv python-pywal \
-  wf-recorder chromium video-downloader qimgv
+  satty mpv python-pywal python-pywalfox \
+  wf-recorder chromium video-downloader qimgv-git
 
 # enable mpv-nnn playlist interaction (; p)
 mkdir -p ~/.local/bin

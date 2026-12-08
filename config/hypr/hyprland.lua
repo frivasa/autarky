@@ -22,7 +22,7 @@ require("monitors")
 
 local terminal = "uwsm app -- footclient "
 local fileManager = "uwsm app -- nautilus -w "
-local browser = "uwsm app -- zen-browser --new-window "
+local browser = "uwsm app -- librewolf --new-window "
 local webapp = browser .. "--app "
 local seshpick = terminal .. HOME .. "/.local/share/autarky/bin/autarky-session-pick"
 
@@ -31,7 +31,7 @@ local cmd = hl.dsp.exec_cmd
 hl.bind(M .. "RETURN", cmd(seshpick), { description = "term (foot+tmux)" })
 hl.bind(M .. "T", cmd(seshpick), { description = "term (foot+tmux" })
 hl.bind(M .. "E", cmd(fileManager), { description = "file manager (nautilus)" })
-hl.bind(M .. "B", cmd(browser), { description = "browser (zen)" })
+hl.bind(M .. "B", cmd(browser), { description = "JS VM (browser)" })
 hl.bind(M .. "N", cmd(terminal .. " -e nvim"), { description = "god notepad (nvim)" })
 hl.bind(M .. "P", cmd(terminal .. " -e btop"), { description = "system monitor (btop)" })
 hl.bind(M .. "O", cmd("uwsm app -- obsidian -disable-gpu"), { description = "obsidian" })
@@ -113,5 +113,3 @@ hl.window_rule({
 -- hl.animation({ leaf = "windows", enabled = true, speed = 40, spring = "resorte", style = "popin" })
 -- hl.animation({ leaf = "windows", enabled = true, speed = 10, bezier = "bezito", style = "popin" })
 
--- For Noctalia Color templates
-require("noctalia").apply_theme()
