@@ -1,15 +1,26 @@
-local vault_path = vim.fn.expand("~/12.vaults/al-amin")
+local vault_path = vim.fn.expand("~/12.vaults/")
 local workspaces = {}
 
 if vim.fn.isdirectory(vault_path) == 1 then
-	table.insert(workspaces, {
-		name = "al-amin",
-		path = vault_path,
-	})
-	table.insert(workspaces, {
-		name = "testing",
-		path = "~/12.vaults/testing",
-	})
+	for _, folder in
+		ipairs(vim.fn.readdir(vault_path, function(name)
+			return name:sub(1, 1) ~= "."
+		end))
+	do
+		local path = vault_path .. "/" .. folder
+		if vim.fn.isdirectory(path) == 1 then
+			table.insert(workspaces, {
+				name = folder,
+				path = path,
+			})
+		end
+	end
+	for i, workspace in ipairs(workspaces) do
+		if workspace.name == "al-amin" then
+			table.insert(workspaces, 1, table.remove(workspaces, i))
+			break
+		end
+	end
 end
 
 return {
@@ -17,7 +28,7 @@ return {
 	version = "*", -- recommended, use latest release instead of latest commit
 	lazy = false, -- allow obsidian to be used by greeter
 	ft = "markdown",
-
+	cond = #workspaces > 0, -- load only if it's gonna work
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 		{
