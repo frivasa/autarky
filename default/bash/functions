@@ -41,19 +41,6 @@ function fastfetch_switch_waifu(){
   source ~/.config/fastfetch/change_waifu.sh $kind $animated
 }
 
-# short nnn command that cds after quitting
-n() {
-    export NNN_TMPFILE="${XDG_CONFIG_HOME:-$HOME/.config}/nnn/.lastd"
-    export NNN_TRASH=trash-put
-
-    nnn -C "$@"
-
-    if [ -f "$NNN_TMPFILE" ]; then
-        . "$NNN_TMPFILE"
-        rm -f "$NNN_TMPFILE"
-    fi
-}
-
 # Compression
 compress() { tar -czf "${1%/}.tar.gz" "${1%/}"; }
 alias decompress="tar -xzf"

@@ -3,25 +3,11 @@ sudo pacman -S --noconfirm --needed \
   keepassxc syncthing nodejs npm \
   unzip python-json5 age \
   baobab android-file-transfer gnome-disk-utility nautilus \
-  nnn qbittorrent inkscape noctalia librewolf \
-  obsidian libreoffice-still okular kdenlive
+  qbittorrent noctalia librewolf \
+  obsidian libreoffice-still okular kdenlive mpv \
+  wiremix wireplumber wl-clip-persist ffmpegthumbnailer
 
 yay -S --noconfirm --needed \
-  brightnessctl playerctl pamixer \
-  wiremix wireplumber wl-clip-persist \
-  ffmpegthumbnailer slurp \
-  satty mpv python-pywal python-pywalfox \
-  wf-recorder chromium video-downloader qimgv-git
+  python-pywal python-pywalfox \
+  chromium video-downloader qimgv-git-bin
 
-# enable mpv-nnn playlist interaction (; p)
-mkdir -p ~/.local/bin
-sudo cp /usr/share/mpv/scripts/umpv ~/.local/bin/umpv
-sudo chmod +x ~/.local/bin/umpv
-mkdir -p ~/.config/nnn/plugins
-cp ~/.local/share/autarky/config/nnn/plugins/addtoplaylist ~/.config/nnn/plugins/addtoplaylist
-sudo chmod +x ~/.config/nnn/plugins/addtoplaylist
-# this enables sending selected files to mpv playlist from nnn
-
-# use a nnn wrapper for easier configuration across launch methods (shell or fuzzel)
-sudo cp ~/.local/share/autarky/bin/nnn ~/.local/bin/nnn
-sudo chmod +x ~/.local/bin/nnn

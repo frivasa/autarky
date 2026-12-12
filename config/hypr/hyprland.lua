@@ -112,4 +112,3 @@ hl.window_rule({
 -- hl.curve("bezito", { type = "bezier", points = { { 0.33, 1.00 }, { 0.68, 1.00 } } })
 -- hl.animation({ leaf = "windows", enabled = true, speed = 40, spring = "resorte", style = "popin" })
 -- hl.animation({ leaf = "windows", enabled = true, speed = 10, bezier = "bezito", style = "popin" })
-

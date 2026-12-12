@@ -52,24 +52,11 @@ hl.bind(M .. "SHIFT + M", function()
 	end, { timeout = 50, type = "oneshot" })
 end, { description = "Turn monitor off/on" })
 
-hl.bind(
-	"PRINT",
-	cmd("~/.local/share/autarky/bin/autarky-cmd-screenshot selection"),
-	{ description = "screenshot (slurp+grim+satty)" }
-)
+hl.bind("PRINT", cmd("noctalia msg screenshot-region --annotate"), { description = "screenshot region (noctalia)" })
 hl.bind(
 	"SHIFT + PRINT",
-	cmd("~/.local/share/autarky/bin/autarky-cmd-screenshot screen"),
-	{ description = "screenshot whole screen (grim+satty)" }
+	cmd("noctalia msg screenshot-fullscreen --annotate"),
+	{ description = "screenshot whole screen (noctalia)" }
 )
-hl.bind(
-	"ALT + PRINT",
-	cmd("~/.local/share/autarky/bin/autarky-cmd-recordregion"),
-	{ description = "record region (slurp+wf-record)" }
-)
-hl.bind(
-	"CTRL + PRINT",
-	cmd("~/.local/share/autarky/bin/autarky-cmd-recordscreen"),
-	{ description = "record screen (wf-record)" }
-)
+
 hl.bind(M .. " + PRINT", cmd("hyprpicker -a"), { description = "check colors (hyprpicker)" })
