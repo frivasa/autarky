@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+symbol="${1:-A}"
+mode="${2:-all}"
+
+case "$mode" in
+  all)
+    ranges=({30..37} {90..97})
+    ;;
+  normal)
+    ranges=({30..37})
+    ;;
+  bright)
+    ranges=({90..97})
+    ;;
+  *)
+    echo "Use: autarky-theme-show-palette [symbol] [all|normal|bright]" >&2
+    exit 1
+    ;;
+esac
+
+for c in "${ranges[@]}"; do
+  if [[ "$mode" == "all" && "$c" -eq 90 ]]; then
+    printf '\n'
+  fi
+
+  printf '\033[%sm%s\033[0m ' "$c" "$symbol";
+
+done
+
+printf '\n'
+

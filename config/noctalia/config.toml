@@ -66,7 +66,7 @@ order = [ "default" ]
     show_on_workspace_switch = true
     show_tooltip = true
     smart_auto_hide = true
-    start = [ "clock", "weather", "network", "battery", "tray", "toggle_2" ]
+    start = [ "clock", "network", "battery", "tray", "toggle_2" ]
     thickness = 60
     widget_spacing = 7
 
@@ -110,7 +110,7 @@ show_session_button = true
 show_shortcut_labels = true
 sidebar = "compact"
 sidebar_section = "compact"
-width = 800
+width = 700
 
     [control_center.calendar]
     hide_past_events = false
@@ -267,7 +267,7 @@ validate = [ "Return", "KP_Enter", "space" ]
 
 [location]
 address = ""
-auto_locate = true
+auto_locate = false
 custom_schedule = false
 sunrise = ""
 sunset = ""
@@ -581,7 +581,7 @@ umbriel_overview_type_to_launch_enabled = false
 
         [shell.launcher.dmenu.entry.themes]
         command = "autarky-theme-list"
-        exec = "input=$(printf '%s' \"{selection}\" | tr '[:upper:]' '[:lower:]' | tr ' ' '-'); autarky-theme-set \"$input\"; noctalia msg color-scheme-set custom \"$input\"; noctalia msg notification-show \"Theme set to: {selection}\""
+        exec = 'input=$(printf "%s" {selection} | tr "[:upper:]" "[:lower:]" | tr " " "-"); autarky-theme-set "$input"; noctalia msg color-scheme-set custom "$input"; noctalia msg notification-show "Theme set to: {selection}"'
         freeform = false
         global = false
         glyph = "paint"
@@ -822,6 +822,7 @@ wallpaper_scheme = "m3-tonal-spot"
         post_action = ""
         post_hook = ""
         pre_hook = ""
+        requires_path = ""
 
 [wallpaper]
 directory = "~/.local/share/autarky/themes"
@@ -846,7 +847,7 @@ transition_on_startup = false
 
 [weather]
 effects = true
-enabled = true
+enabled = false
 refresh_minutes = 30
 unit = "metric"
 
@@ -970,6 +971,7 @@ detached_panel = true
 drawer = true
 drawer_columns = 4
 drawer_item_size = 48.0
+enabled = false
 glyph_position = "after"
 hidden = []
 hide_passive = false
@@ -994,13 +996,14 @@ show_condition = false
 type = "weather"
 
 [widget.workspaces]
-active_pill_size = 1.7000000000000002
-change_color_on_hover = false
+active_pill_size = 1.0
+change_color_on_hover = true
 empty_color = "secondary"
 focused_color = "tertiary"
 font_scale = 1.0
 hide_when_empty = false
 occupied_color = "primary"
-scale = 1.2
+scale = 1.0
+style = "minimal"
 type = "workspaces"
 urgent_color = "tertiary"
