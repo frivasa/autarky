@@ -35,30 +35,10 @@ vim.api.nvim_create_autocmd({ "TermOpen" }, {
 	end,
 })
 
--- -- .qmd filetype + treesitter + LSP support (decoupled from quarto-nvim)
--- vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
--- 	pattern = { "*.qmd" },
--- 	callback = function()
--- 		vim.bo.filetype = "quarto"
--- 		vim.treesitter.language.register("markdown", "quarto")
--- 	end,
--- })
---
--- vim.api.nvim_create_autocmd({ "CursorHold", "BufWritePost" }, {
--- 	pattern = { "*.qmd" },
--- 	callback = function()
--- 		local fn = require("functions.helpers")
--- 		local block = fn.quarto_code_block_at_cursor()
--- 		if block then
--- 			fn.quarto_get_virtual_buf(block.lang)
--- 		end
--- 	end,
--- })
-
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking (copying) text",
 	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
 	callback = function()
-		vim.highlight.on_yank()
+		vim.hl.hl_op({ higroup = "Visual", timeout = 300 }) -- ms
 	end,
 })

@@ -45,8 +45,17 @@
       "key": "      Kernel \ue0ba\ue0bc"
     },
     {
+      "type": "os",
+      "key": "          OS \ue0be\ue0b8",
+      "format": "{3} {12}"
+    },
+    {
       "type": "wm",
-      "key": " Window Mgmt \ue0be\ue0b8"
+      "key": " Window Mgmt \ue0ba\ue0bc"
+    },
+    {
+      "type": "shell",
+      "key": "     Shelley \ue0be\ue0b8"
     },
     {
       "type": "command",
@@ -59,33 +68,31 @@
       "text": "tmux -V"
     },
     {
-      "type": "shell",
-      "key": "     Shelley \ue0ba\ue0bc"
-    },
-    {
       "type": "packages",
-      "key": "    Packages \ue0be\ue0b8"
+      "key": "    Packages \ue0ba\ue0bc"
     },
     {
       "type": "processes",
-      "key": "     Running \ue0ba\ue0bc"
+      "keyColor": "31",
+      "outputColor": "31",
+      "key": "     Running \ue0be\ue0b8"
     },
     {
       "type": "uptime",
-      "keyColor": "35",
-      "outputColor": "35",
-      "key": "      Uptime \ue0be\ue0b8"
+      "keyColor": "31",
+      "outputColor": "31",
+      "key": "      Uptime \ue0ba\ue0bc"
     },
     {
       "type": "cpu",
-      "key": "         CPU \ue0ba\ue0bc",
+      "key": "         CPU \ue0be\ue0b8",
       "keyColor": "33",
       "outputColor": "33",
       "format": "{name~-13,100} {cores-physical}C/{cores-logical}T {freq-base~0,4}/{freq-max}"
     },
     {
       "type": "gpu",
-      "key": "         GPU \ue0be\ue0b8",
+      "key": "         GPU \ue0ba\ue0bc",
       "keyColor": "33",
       "outputColor": "33",
       "driverSpecific": true,
@@ -93,7 +100,7 @@
     },
     {
       "type": "memory",
-      "key": "         RAM \ue0ba\ue0bc",
+      "key": "         RAM \ue0be\ue0b8",
       "keyColor": "33",
       "outputColor": "33",
       "format": "{used>10} / {2>9} ({3})"
@@ -101,7 +108,7 @@
     {
       "type": "disk",
       "keyColor": "bright_black",
-      "key": "{/name}        Root{/}{?name}{name>12}{?} \ue0be\ue0b8",
+      "key": "{/name}        Root{/}{?name}{name>12}{?} \ue0ba\ue0bc",
       "folders": "/",
       "keyColor": "33",
       "outputColor": "33",
@@ -110,7 +117,7 @@
     {
       "type": "disk",
       "keyColor": "bright_black",
-      "key": "{/name}        Root{/}{?name}{name>12}{?} \ue0ba\ue0bc",
+      "key": "{/name}        Root{/}{?name}{name>12}{?} \ue0be\ue0b8",
       "keyColor": "33",
       "outputColor": "33",
       "folders": "/run/media/fdo/Hoyle",
@@ -118,13 +125,19 @@
     },
     {
       "type": "command",
-      "key": " ANSI normal",
-      "text": "autarky-theme-show-palette '\ue0be\ue0b8' normal"
+      "key": " ANSI normal \ue0ba\ue0bc",
+      "keyColor": "35",
+      // "text": "autarky-theme-show-palette '\ue732 ' normal"
+      // "text": "autarky-theme-show-palette '\uef26 \uf036' normal"
+      "text": "autarky-theme-show-palette '\ue0ba\ue0b8' normal"
     },
     {
       "type": "command",
-      "key": " ANSI bright",
-      "text": "autarky-theme-show-palette '\ue0ba\ue0bc' bright"
+      "key": " ANSI bright \ue0be\ue0b8",
+      "keyColor": "35",
+      "text": "autarky-theme-show-palette '\ue0be\ue0bc' bright"
+      // "text": "autarky-theme-show-palette '\udb82\udfd9 \ue0bc' bright"
+      // "text": "autarky-theme-show-palette '\udb82\udfd9\udb86\udd5a ' bright"
     },
     {
       "type": "custom",
