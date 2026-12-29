@@ -1,0 +1,24 @@
+schema_version = 1
+
+[browser]
+always_show_status_bar = true
+always_show_tab_bar = false
+color_scheme = "dark"
+context_menu_icons = false
+directories_first = true
+folder_size_limit = 100000
+group_by = "none"
+hidden_last = true
+operations_button = "busy"
+remember_recent = false
+show_hidden = false
+show_network = false
+show_new_folder_button = false
+show_preview = true
+show_recent = false
+show_search_field = false
+show_sidebar = true
+sidebar_width = 160
+sort_by = "name"
+sort_descending = false
+view_mode = "list"

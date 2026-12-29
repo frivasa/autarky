@@ -53,7 +53,7 @@ source $AUTARKY_INSTALL/development/latex.sh
 show_logo slice 60
 show_subtext "Installing desktop tools [3/4]"
 source $AUTARKY_INSTALL/desktop/desktop.sh
-source $AUTARKY_INSTALL/desktop/hyprlandia.sh
+source $AUTARKY_INSTALL/desktop/umbriel.sh
 source $AUTARKY_INSTALL/desktop/theme.sh
 source $AUTARKY_INSTALL/desktop/bluetooth.sh
 source $AUTARKY_INSTALL/desktop/fonts.sh

@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# Hyprland launched via UWSM and login directly as user, rely on disk encryption + hyprlock for security
-if ! command -v uwsm &>/dev/null || ! command -v plymouth &>/dev/null; then
-  yay -S --noconfirm --needed uwsm plymouth
+# login directly as user, rely on disk encryption for security
+if ! command -v plymouth &>/dev/null; then
+  yay -S --noconfirm --needed plymouth
 fi
 
 # ==============================================================================
@@ -216,16 +216,16 @@ if [ ! -f /etc/systemd/system/autarky-seamless-login.service ]; then
   cat <<EOF | sudo tee /etc/systemd/system/autarky-seamless-login.service
 [Unit]
 Description=Autarky Seamless Auto-Login
-Documentation=https://github.com/basecamp/autarky
+Documentation=https://github.com/frivasa/autarky
 Conflicts=getty@tty1.service
 After=systemd-user-sessions.service getty@tty1.service plymouth-quit.service systemd-logind.service
 PartOf=graphical.target
 
 [Service]
 Type=simple
-ExecStart=/usr/local/bin/seamless-login uwsm start -- hyprland.desktop
+ExecStart=/usr/local/bin/seamless-login /usr/bin/start-umbriel
 Restart=always
-RestartSec=2
+RestartSec=5s
 User=$USER
 TTYPath=/dev/tty1
 TTYReset=yes

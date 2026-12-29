@@ -4,6 +4,7 @@ high_contrast = false
 ui_scale = 1.0
 
 [audio]
+application_volume_sinks = []
 colorize_icons = false
 enable_notification_sounds = true
 enable_overdrive = false
@@ -49,25 +50,25 @@ order = [ "default" ]
     font_weight = 700
     hover_highlight = false
     layer = "top"
-    margin_edge = 200
-    margin_ends = 940
+    margin_edge = 385
+    margin_ends = "45%"
     margin_opposite_edge = 0
     padding = 24
     panel_overlap = 1
-    position = "top"
+    position = "bottom"
     radius = 20
     radius_bottom_left = 20
     radius_bottom_right = 20
     radius_top_left = 20
     radius_top_right = 20
     reserve_space = false
-    scale = 1.2999999523162842
+    scale = 1.2
     shadow = true
     show_on_workspace_switch = true
     show_tooltip = true
     smart_auto_hide = true
-    start = [ "clock", "network", "battery", "tray", "toggle_2" ]
-    thickness = 60
+    start = [ "clock", "battery" ]
+    thickness = 64
     widget_spacing = 7
 
         [bar.default.dead_zone]
@@ -107,8 +108,8 @@ refresh_minutes = 15
 hidden_tabs = [ "media", "power" ]
 show_avatar_border = true
 show_session_button = true
-show_shortcut_labels = true
-sidebar = "compact"
+show_shortcut_labels = false
+sidebar = "full"
 sidebar_section = "compact"
 width = 700
 
@@ -128,8 +129,17 @@ width = 700
     [[control_center.shortcuts]]
     type = "notification"
 
+    [[control_center.shortcuts]]
+    type = "decksters-lab/palette-creator:cc_toggle"
+
+    [[control_center.shortcuts]]
+    type = "clipboard"
+
+    [[control_center.shortcuts]]
+    type = "mic_mute"
+
 [desktop_widgets]
-enabled = true
+enabled = false
 schema_version = 2
 
     [desktop_widgets.grid]
@@ -472,6 +482,10 @@ scale = 1.0
     volume_output = true
     wifi = true
 
+[plugin_settings."faminec/clock"]
+panel_placement = "floating"
+panel_position = "center"
+
 [plugin_settings."noctalia/wallpaper_depth"]
 feather = 24
 manager_placement = "floating"
@@ -495,6 +509,7 @@ enabled = [ "decksters-lab/palette-creator" ]
 
 [shell]
 app_icon_color = "on_tertiary_container"
+app_icon_source = "desktop"
 avatar_path = ""
 button_borders = true
 card_borders = false
@@ -581,7 +596,7 @@ umbriel_overview_type_to_launch_enabled = false
 
         [shell.launcher.dmenu.entry.themes]
         command = "autarky-theme-list"
-        exec = 'input=$(printf "%s" {selection} | tr "[:upper:]" "[:lower:]" | tr " " "-"); autarky-theme-set "$input"; noctalia msg color-scheme-set custom "$input"; noctalia msg notification-show "Theme set to: {selection}"'
+        exec = 'input=$(printf "%s" {selection} | tr "[:upper:]" "[:lower:]" | tr " " "-"); autarky-theme-set "$input"; noctalia msg notification-show "Theme set to: {selection}"'
         freeform = false
         global = false
         glyph = "paint"
@@ -619,13 +634,13 @@ umbriel_overview_type_to_launch_enabled = false
     border_width = 1.0
     borders = true
     clipboard_placement = "floating"
-    clipboard_position = "auto"
+    clipboard_position = "center"
     control_center_placement = "floating"
-    control_center_position = "auto"
+    control_center_position = "center"
     floating_layer = "overlay"
     floating_offset = 100
     launcher_placement = "floating"
-    launcher_position = "auto"
+    launcher_position = "center"
     list_item_background = false
     open_near_click_clipboard = false
     open_near_click_control_center = false
@@ -635,7 +650,7 @@ umbriel_overview_type_to_launch_enabled = false
     polkit_placement = "floating"
     polkit_position = "center"
     session_placement = "floating"
-    session_position = "auto"
+    session_position = "center"
     shadow = true
     transparency_mode = "solid"
     wallpaper_placement = "floating"
@@ -658,6 +673,7 @@ umbriel_overview_type_to_launch_enabled = false
     close_on_save = true
     confirm_region = false
     copy_on_close = false
+    delete_clears_clipboard = true
     copy_to_clipboard = true
     directory = ""
     filename_pattern = ""
@@ -806,7 +822,7 @@ terminal_colors = "palette"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
-    builtin_ids = []
+    builtin_ids = [ "luciole", "umbriel" ]
     community_ids = []
     enable_builtin_templates = true
     enable_community_templates = true
@@ -871,6 +887,7 @@ width = 55
 
 [widget.battery]
 color = "secondary"
+display_mode = "graphic"
 enabled = false
 icon_color = "secondary"
 type = "battery"
@@ -882,8 +899,9 @@ type = "clipboard"
 
 [widget.clock]
 color = "secondary"
-format = "{:%Y-%m-%-d %a %H:%M}"
+format = "{:%H:%M}"
 type = "clock"
+vertical_format = "{:%H:%M\\n%a\\n%m\\n%-d\\n%Y}"
 
     [widget.clock.actions]
     right = "panel-open control-center"
@@ -920,7 +938,8 @@ title_scroll = "none"
 type = "media"
 
 [widget.network]
-enabled = false
+enabled = true
+show_label = false
 type = "network"
 
 [widget.network_rx]

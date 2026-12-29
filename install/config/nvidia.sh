@@ -1,13 +1,13 @@
 #!/bin/bash
 
 # ==============================================================================
-# Hyprland NVIDIA Setup Script for Arch Linux
+# NVIDIA Setup Script for Arch Linux
 # ==============================================================================
 # This script automates the installation and configuration of NVIDIA drivers
-# for use with Hyprland on Arch Linux, following the official Hyprland wiki.
+# for use with Arch Linux, following the Hyprland wiki.
 #
 # Author: https://github.com/Kn0ax
-#
+# 2026-12: this might not be needed anymore
 # ==============================================================================
 
 # --- GPU Detection ---
@@ -75,11 +75,6 @@ if [ -n "$(lspci | grep -i 'nvidia')" ]; then
   sudo sed -i -E 's/  +/ /g' "$MKINITCPIO_CONF"
 
   sudo mkinitcpio -P
-
-  # Add NVIDIA environment variables to hyprland.conf
-  HYPRLAND_CONF="$HOME/.config/hypr/hyprland.conf"
-  if [ -f "$HYPRLAND_CONF" ]; then
-    cat >>"$HYPRLAND_CONF" <<'EOF'
 
 # NVIDIA environment variables
 env = NVD_BACKEND,direct

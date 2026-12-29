@@ -1,4 +1,4 @@
-# master sourcing, this runs even before hyprland, so everybody will know these
+# uwsm runs before anything else. Umbriel loads this via bash_profile at startup
 
 # Autarky functions and setup
 export AUTARKY_PATH="$HOME/.local/share/autarky"

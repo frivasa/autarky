@@ -35,5 +35,8 @@ export TEXMFCONFIG=/var/empty
 export FOOT_VER="$(foot --version | awk '{print $3}')"
 
 # miscellaneous programs
-export PATH="$PATH:/home/fdo/.lmstudio/bin"
-export PATH=/home/fdo/.opencode/bin:$PATH
+export PATH="/home/fdo/.opencode/bin:$PATH"
+
+# FC workaround for paths with spaces
+_fc_nvim() { nvim "$*"; }
+export FCEDIT=_fc_nvim

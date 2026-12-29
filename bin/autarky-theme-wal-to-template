@@ -34,16 +34,6 @@ mapfile -t colors < "$PYWAL_CACHE_COLORS"
 # Let's get dirty AF. We're gonna simply add every file structure 
 # and plug in the picked palette (mind that colors[0] is empty).
 # EOF expands, "EOF" does not (verbatim)
-FILE="$THEME_LINK/hyprland_colors.lua"
-cat << EOF > "$FILE"
-local M = {}
-
-M.active_border = "rgba(${colors[5]:1}ff)"
-M.inactive_border = "rgba(${colors[2]:1}ff)"
-
-return M
-EOF
-
 FILE="$THEME_LINK/hyprlock.conf"
 cat << EOF > "$FILE"
 \$color       = rgba($(hex_to_rgb "${colors[0]}"),1.0)
