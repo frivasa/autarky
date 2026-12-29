@@ -38,7 +38,7 @@ source $AUTARKY_INSTALL/config/network.sh
 source $AUTARKY_INSTALL/config/power.sh
 source $AUTARKY_INSTALL/config/timezones.sh
 source $AUTARKY_INSTALL/config/login.sh
-source $AUTARKY_INSTALL/config/nvidia.sh
+source $AUTARKY_INSTALL/config/graphics.sh
 
 # Development
 show_logo decrypt 920

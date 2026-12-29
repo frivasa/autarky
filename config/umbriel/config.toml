@@ -1,15 +1,4 @@
-# Umbriel starting configuration
-#
-# Copy this file to ~/.config/umbriel/config.toml. Most changes apply when the
-# file is saved. Check edits with `umbriel config validate`.
-#
-# Complete reference: https://docs.noctalia.dev/umbriel/
-#
-# Commented settings below are examples, not built-in defaults.
-
-# ==============================================================================
 # Includes
-
 # Optional split configuration
 # https://docs.noctalia.dev/umbriel/configuration/#include
 [include]
@@ -20,7 +9,7 @@ files = ["noctalia.toml"]
 
 # ==============================================================================
 [general]
-autostart = ["noctalia", "foot --server", "fcitx5 -d", "hyprlock"]
+autostart = ["noctalia", "foot --server", "fcitx5 -d"]
 show_cheatsheet = false
 
 # ==============================================================================
@@ -59,11 +48,6 @@ show_cheatsheet = false
 # color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
 # sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
 
-# ==============================================================================
-# Appearance
-# Blur uses a smaller radius than the built-in default.
-# https://docs.noctalia.dev/umbriel/appearance/
-#
 [appearance]
 border_width = 3
 corner_radius = 20
@@ -71,12 +55,6 @@ corner_radius = 20
 [appearance.blur]
 radius = 3
 
-# ==============================================================================
-# Effects
-# Every effect is off until a preset is selected; border and window effects
-# scale with overview zoom. Include a bundled preset (adjust /usr for the
-# package prefix), then select it by name.
-# https://docs.noctalia.dev/umbriel/effects/
 [input.keyboard]
 numlock_toggle = true
 
@@ -107,8 +85,8 @@ follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses a
 "Mod+N" = "spawn footclient -e nvim"
 "Mod+E" = "spawn luciole"
 "Mod+B" = "spawn librewolf --new-window"
-"Mod+Shift+P" = "spawn uwsm app -- keepassxc"
-"Mod+Shift+O" = "spawn uwsm app -- obsidian"
+"Mod+Shift+P" = "spawn keepassxc"
+"Mod+Shift+O" = "spawn obsidian"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Z" = {action = "spawn noctalia msg panel-toggle tray-drawer"}
 "Mod+A" = {action = "spawn noctalia msg panel-toggle control-center"}
@@ -121,9 +99,10 @@ follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses a
 "Print" = {  action = "spawn noctalia msg screenshot-region --annotate"}
 "Shift+Print" = {  action = "spawn noctalia msg screenshot-fullscreen --annotate"}
 "Mod+Space" = {  action = "spawn noctalia msg bar-toggle"}
-# hyprpicker is nice
-"Mod+Print" = {action = "spawn hyprpicker"}
 # "Mod+PERIOD" = {action = 'spawn noctalia msg panel-toggle launcher "/xcom "'}
+"Mod+Shift+C" = "spawn librewolf --new-window --app https://chatgpt.com/"
+"Mod+Shift+W" = "spawn librewolf --new-window --app https://web.whatsapp.com/"
+"Mod+Print" = {action = "spawn hyprpicker"}
 
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
@@ -158,7 +137,7 @@ follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses a
 "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+Y" = { action = "window-toggle-pinned", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
 "Mod+Minus" = "window-modify-primary-extent -0.02"

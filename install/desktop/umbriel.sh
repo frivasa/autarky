@@ -1,6 +1,6 @@
 #!/bin/bash
 
-sudo pacman -R --nocofirm --needed \
+sudo pacman -S --noconfirm --needed \
   umbriel xdg-desktop-portal-umbriel luciole \
-  polkit-gnome hyprpicker hyprlock xdg-desktop-portal-gtk
+  polkit-gnome xdg-desktop-portal-gtk hyprpicker
 

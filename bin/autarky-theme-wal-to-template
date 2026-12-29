@@ -34,15 +34,6 @@ mapfile -t colors < "$PYWAL_CACHE_COLORS"
 # Let's get dirty AF. We're gonna simply add every file structure 
 # and plug in the picked palette (mind that colors[0] is empty).
 # EOF expands, "EOF" does not (verbatim)
-FILE="$THEME_LINK/hyprlock.conf"
-cat << EOF > "$FILE"
-\$color       = rgba($(hex_to_rgb "${colors[0]}"),1.0)
-\$inner_color = rgba($(hex_to_rgb "${colors[0]}"),0.8)
-\$outer_color = rgba($(hex_to_rgb "${colors[7]}"),1.0)
-\$font_color  = rgba($(hex_to_rgb "${colors[8]}"),1.0)
-\$check_color = rgba($(hex_to_rgb "${colors[2]}"),1.0)
-EOF
-
 FILE="$THEME_LINK/btop.theme"
 cat << EOF > "$FILE"
 # Main bg

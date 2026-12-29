@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# Install iwd explicitly if it wasn't included in archinstall
+# Install nmcli/nmtui explicitly if it wasn't included in archinstall
 # This can happen if archinstall used ethernet
-if ! command -v iwctl &>/dev/null; then
-  yay -S --noconfirm --needed iwd
-  sudo systemctl enable --now iwd.service
+if ! command -v nmcli &>/dev/null; then
+  sudo pacman -S --noconfirm --needed networkmanager
+  sudo systemctl enable --now NetworkManager.service
 fi
 
 # Fix systemd-networkd-wait-online timeout for multiple interfaces
