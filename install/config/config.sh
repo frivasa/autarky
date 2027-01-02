@@ -10,6 +10,9 @@ cp ~/.local/share/autarky/default/inputrc ~/.inputrc
 cp ~/.local/share/autarky/default/tmux.conf ~/.tmux.conf
 cp ~/.local/share/autarky/default/xcompose ~/.config/XCompose
 
+# enable config drift checker
+git -C "$HOME/.local/share/autarky" config core.hooksPath "$HOME/.local/share/autarky/.githooks"
+
 # Ensure application directory exists for update-desktop-database
 mkdir -p ~/.local/share/applications
 
@@ -25,6 +28,7 @@ git config --global pull.rebase true
 git config --global init.defaultBranch master
 # remember access tokens on local device
 git config --global credential.helper store
+
 
 # Set identification from install inputs
 if [[ -n "${AUTARKY_USER_NAME//[[:space:]]/}" ]]; then

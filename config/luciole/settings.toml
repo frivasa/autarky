@@ -9,6 +9,7 @@ directories_first = true
 folder_size_limit = 100000
 group_by = "none"
 hidden_last = true
+list_icon_size = 24
 operations_button = "busy"
 remember_recent = false
 show_hidden = false
