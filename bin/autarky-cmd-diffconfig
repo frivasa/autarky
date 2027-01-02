@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+
+set -u
+
+REPO="${HOME}/.local/share/autarky"
+SOURCE="${REPO}/config"
+TARGET="${HOME}/.config"
+
+# Resolve paths for reliable symlink detection.
+REPO_REAL="$(realpath -m "$REPO")"
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[0;33m'
+RESET='\033[0m'
+
+different=0
+missing=0
+extra=0
+ignored=0
+
+check_file() {
+    local src="$1"
+    local rel="${src#"$SOURCE"/}"
+    local dst="${TARGET}/${rel}"
+
+    # Don't follow symlinks.
+    if [[ -L "$dst" ]]; then
+        local resolved
+        resolved="$(realpath -m "$dst")"
+
+        # Ignore links pointing into our Git repository.
+        if [[ "$resolved" == "$REPO_REAL"/* ]]; then
+            ((ignored++))
+            return
+        fi
+
+        printf "${YELLOW}LINK   ${RESET}%s\n" "$rel"
+        ((ignored++))
+        return
+    fi
+
+    if [[ ! -e "$dst" ]]; then
+        printf "${RED}MISSING${RESET} %s\n" "$rel"
+        ((missing++))
+        return
+    fi
+
+    if ! cmp -s -- "$src" "$dst"; then
+        printf "${YELLOW}DIFF   ${RESET}%s\n" "$rel"
+        ((different++))
+    fi
+}
+
+# Check repository files against live configuration.
+while IFS= read -r -d '' file; do
+    check_file "$file"
+done < <(find -P "$SOURCE" -type f -print0)
+
+# Check for files in live config absent from repository.
+while IFS= read -r -d '' file; do
+    rel="${file#"$TARGET"/}"
+    src="${SOURCE}/${rel}"
+
+    [[ -e "$src" || -L "$src" ]] && continue
+
+    ((ignored++))
+done < <(find -P "$TARGET" -type f -print0)
+
+echo
+echo "---- Summary ----"
+echo "Different: $different"
+echo "Missing:   $missing"
+echo "Ignored (symlinks) and Extra:   $ignored"
+
+if (( different > 0 || missing > 0 )); then
+  exit 1
+fi
+
+exit 0

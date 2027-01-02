@@ -7,12 +7,12 @@ if [[ -n "$BASH_VERSION" ]] && command -v fzf &> /dev/null; then
 fi
 
 export FZF_COMPLETION_TRIGGER='**'
-export FZF_DEFAULT_OPTS="
---layout reverse
---border
---color=fg:7,bg:0,fg+:0,bg+:7,hl:6,hl+:6,info:6,prompt:6,\
-pointer:5,marker:5,spinner:5,border:5,separator:0
-"
+export FZF_DEFAULT_OPTS="\
+--layout reverse \
+--border \
+--color='fg:7,bg:0,fg+:0,bg+:7,hl:6,hl+:6,info:6,prompt:6, \
+pointer:5,marker:5,spinner:5,border:5,separator:0'"
+
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND="fd --type d --hidden --follow"

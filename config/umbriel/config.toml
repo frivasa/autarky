@@ -14,39 +14,20 @@ show_cheatsheet = false
 
 # ==============================================================================
 # Lid events
-# Remove the laptop panel from the desktop while the lid is closed, then
-# restore it when the lid opens. Replace eDP-1 with the name from
-# `umbriel outputs`.
-# https://docs.noctalia.dev/umbriel/configuration/#events
 #
-# [events]
-# lid_close = "umbriel msg output-disable eDP-1"
-# lid_open = "umbriel msg output-enable eDP-1"
+[events]
+lid_close = "umbriel msg output-disable eDP-1"
+lid_open = "umbriel msg output-enable eDP-1"
 
-# ==============================================================================
-# Screencast
-# By default, the first target-changing action during an active share asks for
-# confirmation. Disable that protection only if immediate keybind changes are
-# preferred.
-# https://docs.noctalia.dev/umbriel/configuration/#screencast
-#
 # [screencast]
 # disable_dynamic_confirmation = true
 
-# ==============================================================================
-# Outputs
-# Outputs are machine-specific. Run `umbriel outputs` to find names and modes.
-# https://docs.noctalia.dev/umbriel/outputs/
-#
-# [output.DP-1]
-# mode = "2560x1440@144"
-# position = [0, 0]
-# scale = 1.25
-# vrr = "fullscreen"
-# hdr = "auto"
-# sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
-# color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
-# sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
+# Laptop
+# eDP-1 "Sharp Corporation 0x144A (eDP-1)"
+[output.eDP-1]
+mode = "3200x1800@47.985"
+scale = 1.666
+hdr = "off"
 
 [appearance]
 border_width = 3
@@ -275,73 +256,6 @@ default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
-# Keep game menus inside their window; a focus or workspace keybind releases the pointer.
-# [[window_rule]]
-# match.app_id = "^steam_app_.*$"
-# confine_pointer = true
-
-# Scroll more slowly on the touchpad in one application.
-# [[window_rule]]
-# match.app_id = "^chromium$"
-# touchpad_scroll_factor = 0.5
-
-# Show title bars only when the window's workspace uses the stacking layout.
-# Keep [appearance.title_bar] mode = "off" for other layouts.
-# [[window_rule]]
-# match.layout = "stacking"
-# title_bar = "on"
-
-# Keep compositor shortcuts available while a virtual machine window is focused.
-# [[window_rule]]
-# match.app_id = "^virt-manager$"
-# allow_shortcuts_inhibit = false
-
-# Keep an application drawing while it is hidden on another workspace, for programs whose other work stalls without it.
-# [[window_rule]]
-# match.app_id = "^obs$"
-# background_render = true
-
-# Keep matching windows visible locally but absent from screenshots and recordings.
-# https://docs.noctalia.dev/umbriel/window-rules-behavior/#hide-a-window-from-screenshots
-# [[window_rule]]
-# match.app_id = "^private-app$"
-# block_capture = true
-
-# Manage one application's modal dialogs and fixed-size Xwayland tools independently.
-# [[window_rule]]
-# match.app_id = "^gimp"
-# match.is_dialog = true
-# attach_to_parent = false
-
-# Size a window differently on each monitor. match.output accepts a connector
-# name ("HDMI-A-1") or a monitor descriptor as `umbriel outputs` prints it.
-# [[window_rule]]
-# match.app_id = "^obsidian$"
-# match.output = "AU Optronics"
-# default_scrolling_extent = 1
-
-# Named scratchpads can launch an application when toggled while empty.
-# [[scratchpad]]
-# name = "music"
-# spawn_when_empty = "spotify"
-# Hide the scratchpad when its last window closes, so the next toggle relaunches.
-# hide_when_empty = true
-# Preserve each window's current size proportions when moving between monitors.
-# proportional_size = true
-# A shown scratchpad hides when you click or focus a window behind it. Turn this off to keep it up instead.
-# modal = false
-# A shown scratchpad hides when you switch workspace. Turn this on to keep it up across workspaces.
-# sticky = true
-# Applications launched while the scratchpad is shown join it. Turn this off to open them on the workspace under it.
-# capture_launches = false
-# Tile the scratchpad's windows instead of floating them; takes the [[workspace]] layout keys.
-# layout.mode = "dwindle"
-
-# Hide enabled title bars only while a window is maximized to edges.
-# [[window_rule]]
-# match.is_maximized_to_edges = true
-# title_bar = "off"
-
 # ==============================================================================
 # Layer rules
 # https://docs.noctalia.dev/umbriel/layer-rules/
@@ -396,14 +310,6 @@ action = "overview-open"
 # enabled = true
 # curve = "spring:1,1200"
 # scale = 0.5 # 1.0 fades without shrinking.
-
-# Optional live workspace reveal (see docs/user/animation.md).
-# Add the bundled effects/animation/workspace_wipe/effect.toml to your includes.
-# [animation.workspaces]
-# style = "reveal"          # Default: "slide"
-# effect = "workspace_wipe"
-# duration_ms = 300
-# curve = "easeout"
 
 # Shade over a window while a modal dialog is attached to it.
 # [animation.dialogs]

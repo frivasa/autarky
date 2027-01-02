@@ -35,7 +35,17 @@ if [[ -n "${AUTARKY_USER_EMAIL//[[:space:]]/}" ]]; then
   git config --global user.email "$AUTARKY_USER_EMAIL"
 fi
 
+# diable laptop lid sleeping for laptops
+sudo mkdir -p /etc/systemd/logind.conf.d
+sudo bash -c 'cat > /etc/systemd/logind.conf.d/lid.conf <<EOF
+[Login]
+HandleLidSwitch=ignore
+HandleLidSwitchExternalPower=ignore
+HandleLidSwitchDocked=ignore
+EOF'
+
 # set mode for apple keyboards (you never know...)
 if [[ ! -f /etc/modprobe.d/hid_apple.conf ]]; then
   echo "options hid_apple fnmode=2" | sudo tee /etc/modprobe.d/hid_apple.conf
 fi
+

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+REPO="$HOME/.local/share/autarky"
+
+echo "Checking live configuration against repository..."
+
+"$REPO/bin/autarky-cmd-diffconfig"
+status=$?
+
+if (( status != 0 )); then
+    echo
+    echo "Pre-commit: configuration checker failed."
+    exit 1
+fi
+
+exit 0
